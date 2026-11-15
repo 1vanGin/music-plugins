@@ -27,7 +27,7 @@ const signalFlow = [
   },
   {
     plugins: [
-      'BSA Mix Bus', 'AMEK Mastering Compressor', 'Unisum', 'Pro-C 3',
+      'BSA Mix Bus', 'SSL G Bus Compressor', 'AMEK Mastering Compressor', 'Unisum', 'Pro-C 3',
       'elysia alpha master', 'Comp DIODE-609', 'True Dynamics', 'smart:comp 3',
     ],
     purpose: 'Glue compression',
@@ -35,14 +35,14 @@ const signalFlow = [
   {
     plugins: [
       'Bloom', 'Michelangelo', 'AMEK EQ 200', 'Black Box HG-Q', 'Pultec EQP-1A',
-      'Maag EQ4', 'Ozone Vintage EQ', 'EQ SITRAL-295',
+      'Maag EQ4', 'Ozone Vintage EQ', 'Manley ecliptic', 'Manley Massive Passive MST',
     ],
     purpose: 'Адаптивный тональный баланс / Color EQ',
   },
   {
     plugins: [
       'Kelvin', 'Black Box HG-2', 'HG-2MS', 'Saturn 2', 'Ozone Exciter',
-      'Monarch Tape Machine', 'Tape J-37', 'Ozone Vintage Tape', 'Plasma',
+      'Monarch Tape Machine', 'Tape J-37', 'Plasma',
     ],
     purpose: 'Сатурация и гармоники',
     condition: 'опционально',
@@ -51,6 +51,16 @@ const signalFlow = [
     plugins: ['Ozone Imager', 'STEREOVAULT', 'MSED', 'Basslane Pro', 'Pro-Q 4 M/S'],
     purpose: 'Стереополе и моносовместимость',
     condition: 'по необходимости',
+  },
+  {
+    plugins: ['Ampex ATR-102 Master Tape', 'Ozone 12 Vintage Tape', 'Studer A800 Tape Recorder'],
+    purpose: 'Лента на мастер-шине',
+    condition: 'опционально',
+    notes: [
+      ['Куда поставить', 'Начни после компрессии, EQ и стереообработки, перед клиппером и финальным лимитером.'],
+      ['Что выбрать', 'ATR-102 — для лёгкой окраски всего микса. Ozone Vintage Tape — альтернатива. Studer A800 в первую очередь для дорожек и групп. На мастере попробуй его, если хочется более заметной ленты.'],
+      ['Как проверить', 'Начни с одной ленты, умеренного входного уровня и выключенного шума. Сравни с bypass на одинаковой громкости. Оставь, если микс стал плотнее, а атака бочки и читаемость баса сохранились.'],
+    ],
   },
   {
     plugins: ['Gold Clip', 'Bus PEAK', 'Xrack Max'],
@@ -74,7 +84,7 @@ export default function MasterChain({ hidden }) {
         <a href="#chainTable">К таблице A/B ↓</a>
       </div>
       <ol className="chain-flow" role="list" aria-label="Порядок обработки">
-        {signalFlow.map(({ plugins, purpose, condition }, index) => (
+        {signalFlow.map(({ plugins, purpose, condition, notes }, index) => (
           <li key={purpose}>
             {index > 0 && <span className="chain-flow__arrow" aria-hidden="true">↓</span>}
             <div className="chain-flow__card" data-optional={condition ? true : undefined}>
@@ -88,6 +98,16 @@ export default function MasterChain({ hidden }) {
                 );
               })}</strong>
               <span>{purpose}{condition && ` · ${condition}`}</span>
+              {notes && (
+                <dl className="chain-flow__notes">
+                  {notes.map(([label, text]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </div>
           </li>
         ))}

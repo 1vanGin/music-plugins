@@ -46,7 +46,7 @@
       "description": "Модель UADx 610-A / 610-B предусилителя и EQ.",
       "source": "https://www.uaudio.com/uad-plugins.html",
       "note": "",
-      "version": "1.0.15"
+      "version": "1.0.20"
     },
     {
       "key": "uaudio_610_b",
@@ -70,7 +70,7 @@
       "description": "Модель UADx 610-A / 610-B предусилителя и EQ.",
       "source": "https://www.uaudio.com/uad-plugins.html",
       "note": "",
-      "version": "1.0.15"
+      "version": "1.0.20"
     },
     {
       "key": "A-Class Vocal",
@@ -93,6 +93,32 @@
       "source": "https://bogrendigital.com/products/a-class-vocal",
       "note": "По доступной странице подтверждены назначение и комплект; конкретные модели DSP здесь не утверждаются.",
       "version": "1.0.1"
+    },
+    {
+      "key": "vst3-f698b94bb54f0d0dc302",
+      "name": "UADx A-Type Multiband Enhancer",
+      "displayName": "A-Type Multiband Enhancer",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "Dolby A"
+      ],
+      "categories": [
+        "sat",
+        "comp"
+      ],
+      "uses": [
+        "vocal",
+        "drums",
+        "instruments",
+        "bus"
+      ],
+      "description": "Многополосный динамический энхансер на основе тракта Dolby A для изменения яркости и плотности сигнала.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/34757792026004-A-Type-Multiband-Enhancer-Manual",
+      "note": "",
+      "version": "1.0.3"
     },
     {
       "key": "ADPTR Hype",
@@ -189,6 +215,54 @@
       "source": "https://www.plugin-alliance.com/products/mastering-compressor",
       "note": "",
       "version": "1.1.1"
+    },
+    {
+      "key": "vst3-e1891607756f8828f675",
+      "name": "UADx Ampex ATR-102 Master Tape",
+      "displayName": "Ampex ATR-102 Master Tape",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "tape",
+        "магнитофон"
+      ],
+      "categories": [
+        "sat"
+      ],
+      "uses": [
+        "bus",
+        "master"
+      ],
+      "description": "Модель стереомагнитофона Ampex ATR-102 для мастер-шины с выбором ленты и скорости.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/28281608779540-Ampex-ATR-102-Master-Tape-Recorder-Manual",
+      "note": "",
+      "version": "1.0.10"
+    },
+    {
+      "key": "vst3-43031bcc9a6de32115b0",
+      "name": "UADx API 2500 Bus Compressor",
+      "displayName": "API 2500 Bus Compressor",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "Thrust"
+      ],
+      "categories": [
+        "comp"
+      ],
+      "uses": [
+        "drums",
+        "bus",
+        "master"
+      ],
+      "description": "Стереокомпрессор для шин с режимами Old и New и фильтром Thrust в цепи детектора.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/4419505673620-API-2500-Bus-Compressor-Manual",
+      "note": "",
+      "version": "1.5.11"
     },
     {
       "key": "Atoms",
@@ -630,29 +704,6 @@
       "version": "1.0.1.6566"
     },
     {
-      "key": "Bus TRANSIENT",
-      "name": "Bus TRANSIENT",
-      "displayName": "Bus TRANSIENT",
-      "publisher": "Arturia",
-      "manufacturer": "Arturia",
-      "searchTerms": [
-        "Arturia",
-        "Arturia"
-      ],
-      "categories": [
-        "transient"
-      ],
-      "uses": [
-        "drums",
-        "bus",
-        "instruments"
-      ],
-      "description": "Обработка атаки и сустейна.",
-      "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
-      "note": "",
-      "version": "1.0.1.6566"
-    },
-    {
       "key": "bx_boom V3",
       "name": "bx_boom V3",
       "displayName": "bx_boom V3",
@@ -951,6 +1002,30 @@
       "version": "1.4.1.6566"
     },
     {
+      "key": "vst3-92ee33f76c470584046f",
+      "name": "UADx Cooper Time Cube Delay",
+      "displayName": "Cooper Time Cube Delay",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "echo"
+      ],
+      "categories": [
+        "delay"
+      ],
+      "uses": [
+        "vocal",
+        "drums",
+        "instruments"
+      ],
+      "description": "Двухканальная задержка на основе Cooper Time Cube с независимой настройкой линий эха.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/33030860246676-Cooper-Time-Cube-Delay-Manual",
+      "note": "",
+      "version": "1.0.0"
+    },
+    {
       "key": "Crystalline",
       "name": "Crystalline",
       "displayName": "Crystalline",
@@ -997,74 +1072,6 @@
       "source": "https://www.xlnaudio.com/products/addictive_fx/effect/db-30_drum_butter",
       "note": "",
       "version": "1.1.3"
-    },
-    {
-      "key": "Delay BRIGADE",
-      "name": "Delay BRIGADE",
-      "displayName": "Delay BRIGADE",
-      "publisher": "Arturia",
-      "manufacturer": "Arturia",
-      "searchTerms": [
-        "Arturia",
-        "Arturia"
-      ],
-      "categories": [
-        "delay"
-      ],
-      "uses": [
-        "vocal",
-        "instruments"
-      ],
-      "description": "BBD-эхо с аналоговым характером.",
-      "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
-      "note": "",
-      "version": "1.7.1.6566"
-    },
-    {
-      "key": "Delay ETERNITY",
-      "name": "Delay ETERNITY",
-      "displayName": "Delay ETERNITY",
-      "publisher": "Arturia",
-      "manufacturer": "Arturia",
-      "searchTerms": [
-        "Arturia",
-        "Arturia"
-      ],
-      "categories": [
-        "delay",
-        "creative"
-      ],
-      "uses": [
-        "vocal",
-        "instruments"
-      ],
-      "description": "Цифровой delay для гибких и необычных повторов.",
-      "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
-      "note": "",
-      "version": "1.7.1.6566"
-    },
-    {
-      "key": "Delay TAPE-201",
-      "name": "Delay TAPE-201",
-      "displayName": "Delay TAPE-201",
-      "publisher": "Arturia",
-      "manufacturer": "Arturia",
-      "searchTerms": [
-        "Arturia",
-        "Arturia"
-      ],
-      "categories": [
-        "delay",
-        "sat"
-      ],
-      "uses": [
-        "vocal",
-        "instruments"
-      ],
-      "description": "Ленточное эхо в духе Space Echo.",
-      "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
-      "note": "",
-      "version": "1.7.1.6566"
     },
     {
       "key": "Accentize-DeRoomPro2",
@@ -1374,28 +1381,134 @@
       "version": "1.17.1"
     },
     {
-      "key": "EQ SITRAL-295",
-      "name": "EQ SITRAL-295",
-      "displayName": "EQ SITRAL-295",
-      "publisher": "Arturia",
-      "manufacturer": "Arturia",
+      "key": "vst3-398c4c6b2240fe162e8f",
+      "name": "UADx Empirical Labs Distressor",
+      "displayName": "Empirical Labs Distressor",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
       "searchTerms": [
-        "Arturia",
-        "Arturia"
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "EL8"
       ],
       "categories": [
-        "eq"
+        "comp",
+        "sat"
       ],
       "uses": [
         "vocal",
+        "drums",
+        "bass",
+        "bus"
+      ],
+      "description": "Компрессор EL8 с несколькими кривыми компрессии и режимами гармонического окрашивания Dist 2 и Dist 3.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/18741515014676-Empirical-Labs-EL8-Distressor-Manual",
+      "note": "",
+      "version": "1.0.9"
+    },
+    {
+      "key": "vst3-8d92c59673cca84b219d",
+      "name": "UADx Empirical Labs FATSO Jr",
+      "displayName": "Empirical Labs FATSO Jr",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "tape"
+      ],
+      "categories": [
+        "sat",
+        "comp"
+      ],
+      "uses": [
+        "drums",
+        "bass",
         "instruments",
+        "bus"
+      ],
+      "description": "Ленточная сатурация и компрессия со смягчением высоких частот и моделированием трансформатора.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/33030906406676-Empirical-Labs-FATSO-Tape-Simulator-Manual",
+      "note": "",
+      "version": "1.0.0"
+    },
+    {
+      "key": "vst3-78f6f0bca7b79c61ba35",
+      "name": "UADx Empirical Labs FATSO Sr",
+      "displayName": "Empirical Labs FATSO Sr",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "tape"
+      ],
+      "categories": [
+        "sat",
+        "comp"
+      ],
+      "uses": [
+        "drums",
+        "bass",
+        "instruments",
+        "bus"
+      ],
+      "description": "Вариант FATSO с дополнительной настройкой порога, атаки, восстановления и уровня трансформаторного окрашивания.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/33030906406676-Empirical-Labs-FATSO-Tape-Simulator-Manual",
+      "note": "",
+      "version": "1.0.0"
+    },
+    {
+      "key": "vst3-13f3d46059d661d863fa",
+      "name": "UADx Fairchild 660 Compressor",
+      "displayName": "Fairchild 660 Compressor",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "vari-mu"
+      ],
+      "categories": [
+        "comp",
+        "sat"
+      ],
+      "uses": [
+        "vocal",
+        "bass",
+        "drums",
+        "instruments"
+      ],
+      "description": "Одноканальная модель лампового компрессора Fairchild 660 для динамики и окраски отдельных дорожек.",
+      "source": "https://www.uaudio.com/products/fairchild-tube-limiter-collection",
+      "note": "",
+      "version": "1.0.15"
+    },
+    {
+      "key": "vst3-b0c9f85a8b8e49e276ec",
+      "name": "UADx Fairchild 670 Compressor",
+      "displayName": "Fairchild 670 Compressor",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "vari-mu",
+        "Mid Side"
+      ],
+      "categories": [
+        "comp",
+        "sat"
+      ],
+      "uses": [
+        "drums",
         "bus",
         "master"
       ],
-      "description": "Окрашенный EQ для широкого изменения тембра.",
-      "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
+      "description": "Двухканальная модель лампового Fairchild 670 с режимами Left/Right и Lat/Vert для обработки шин и мастера.",
+      "source": "https://www.uaudio.com/products/fairchild-tube-limiter-collection",
       "note": "",
-      "version": "1.4.1.6566"
+      "version": "1.0.16"
     },
     {
       "key": "FASTERMASTER",
@@ -1828,7 +1941,7 @@
       "description": "Оптический ламповый компрессор LA-2A.",
       "source": "https://www.uaudio.com/uad-plugins.html",
       "note": "",
-      "version": "1.0.8"
+      "version": "1.0.13"
     },
     {
       "key": "LEVELS",
@@ -2074,6 +2187,79 @@
       "source": "https://www.plugin-alliance.com/products/eq4",
       "note": "",
       "version": "1.15.1"
+    },
+    {
+      "key": "vst3-77173e8e8b826fe65366",
+      "name": "Manley ecliptic",
+      "displayName": "Manley ecliptic",
+      "publisher": "Plugin Alliance",
+      "manufacturer": "Manley Labs",
+      "searchTerms": [
+        "Plugin Alliance",
+        "Manley Labs",
+        "Brainworx",
+        "Mid Side"
+      ],
+      "categories": [
+        "eq",
+        "stereo"
+      ],
+      "uses": [
+        "vocal",
+        "bus",
+        "master"
+      ],
+      "description": "Окрашивающий эквалайзер с параллельно суммируемыми полосами, моделью трансформатора и настройкой Mid/Side.",
+      "source": "https://www.plugin-alliance.com/products/manley-ecliptic/",
+      "note": "",
+      "version": "1.0.0"
+    },
+    {
+      "key": "vst3-7b73d0d3d87ab66ff8f5",
+      "name": "UADx Manley Massive Passive EQ",
+      "displayName": "Manley Massive Passive EQ",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio"
+      ],
+      "categories": [
+        "eq"
+      ],
+      "uses": [
+        "vocal",
+        "drums",
+        "instruments",
+        "bus"
+      ],
+      "description": "Стандартная версия лампового эквалайзера Massive Passive с плавной настройкой ширины полос.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/18739889642388-Manley-Massive-Passive-EQ-Manual",
+      "note": "",
+      "version": "1.0.7"
+    },
+    {
+      "key": "vst3-29952383e24acd691d89",
+      "name": "UADx Manley Massive Passive MST",
+      "displayName": "Manley Massive Passive MST",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "Mastering EQ"
+      ],
+      "categories": [
+        "eq"
+      ],
+      "uses": [
+        "bus",
+        "master"
+      ],
+      "description": "Мастеринг-версия Massive Passive со ступенчатыми регуляторами и уменьшенным диапазоном усиления для точных правок.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/18739889642388-Manley-Massive-Passive-EQ-Manual",
+      "note": "",
+      "version": "1.0.7"
     },
     {
       "key": "Melodyne",
@@ -2858,84 +3044,6 @@
       "version": "1.0.16"
     },
     {
-      "key": "Pre 1973",
-      "name": "Pre 1973",
-      "displayName": "Pre 1973",
-      "publisher": "Arturia",
-      "manufacturer": "Arturia",
-      "searchTerms": [
-        "Arturia",
-        "Arturia"
-      ],
-      "categories": [
-        "sat",
-        "eq"
-      ],
-      "uses": [
-        "vocal",
-        "drums",
-        "bass",
-        "instruments",
-        "bus"
-      ],
-      "description": "Эмуляция предусилителя с тональной обработкой.",
-      "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
-      "note": "",
-      "version": "1.9.1.6566"
-    },
-    {
-      "key": "Pre TridA",
-      "name": "Pre TridA",
-      "displayName": "Pre TridA",
-      "publisher": "Arturia",
-      "manufacturer": "Arturia",
-      "searchTerms": [
-        "Arturia",
-        "Arturia"
-      ],
-      "categories": [
-        "sat",
-        "eq"
-      ],
-      "uses": [
-        "vocal",
-        "drums",
-        "bass",
-        "instruments",
-        "bus"
-      ],
-      "description": "Эмуляция предусилителя с тональной обработкой.",
-      "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
-      "note": "",
-      "version": "1.8.1.6566"
-    },
-    {
-      "key": "Pre V76",
-      "name": "Pre V76",
-      "displayName": "Pre V76",
-      "publisher": "Arturia",
-      "manufacturer": "Arturia",
-      "searchTerms": [
-        "Arturia",
-        "Arturia"
-      ],
-      "categories": [
-        "sat",
-        "eq"
-      ],
-      "uses": [
-        "vocal",
-        "drums",
-        "bass",
-        "instruments",
-        "bus"
-      ],
-      "description": "Эмуляция предусилителя с тональной обработкой.",
-      "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
-      "note": "",
-      "version": "1.8.1.6566"
-    },
-    {
       "key": "FabFilter Pro-C 3",
       "name": "FabFilter Pro-C 3",
       "displayName": "Pro-C 3",
@@ -3368,29 +3476,6 @@
       "version": "1.0.3"
     },
     {
-      "key": "Rev INTENSITY",
-      "name": "Rev INTENSITY",
-      "displayName": "Rev INTENSITY",
-      "publisher": "Arturia",
-      "manufacturer": "Arturia",
-      "searchTerms": [
-        "Arturia",
-        "Arturia"
-      ],
-      "categories": [
-        "verb",
-        "creative"
-      ],
-      "uses": [
-        "vocal",
-        "instruments"
-      ],
-      "description": "Реверберация для современной и выразительной атмосферы.",
-      "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
-      "note": "",
-      "version": "1.6.1.6566"
-    },
-    {
       "key": "Rev LX-24",
       "name": "Rev LX-24",
       "displayName": "Rev LX-24",
@@ -3412,29 +3497,6 @@
       "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
       "note": "",
       "version": "1.2.1.6567"
-    },
-    {
-      "key": "Rev PLATE-140",
-      "name": "Rev PLATE-140",
-      "displayName": "Rev PLATE-140",
-      "publisher": "Arturia",
-      "manufacturer": "Arturia",
-      "searchTerms": [
-        "Arturia",
-        "Arturia"
-      ],
-      "categories": [
-        "verb"
-      ],
-      "uses": [
-        "vocal",
-        "drums",
-        "instruments"
-      ],
-      "description": "Пластинчатая реверберация с винтажным характером.",
-      "source": "https://www.arturia.com/products/software-effects/fx-collection/overview",
-      "note": "",
-      "version": "1.7.1.6566"
     },
     {
       "key": "Rev SPRING-636",
@@ -4074,6 +4136,32 @@
       "version": "1.0.5"
     },
     {
+      "key": "vst3-06d756f5b084b9adbfcb",
+      "name": "UADx Sound City Studios",
+      "displayName": "Sound City Studios",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "Re-Mic",
+        "room"
+      ],
+      "categories": [
+        "verb",
+        "strip"
+      ],
+      "uses": [
+        "vocal",
+        "drums",
+        "instruments"
+      ],
+      "description": "Моделирование комнаты Studio A с выбором и перемещением микрофонов, повторным микрофонированием и режимом реверберации.",
+      "source": "https://www.uaudio.com/products/uad-sound-city-studios-plug-in",
+      "note": "",
+      "version": "1.0.9"
+    },
+    {
       "key": "SoundID Reference VST3 Plugin",
       "name": "SoundID Reference Plugin",
       "displayName": "SoundID Reference Plugin",
@@ -4144,6 +4232,31 @@
       "version": "1.4.4"
     },
     {
+      "key": "vst3-1963e192f5b96af1293b",
+      "name": "UADx SSL G Bus Compressor",
+      "displayName": "SSL G Bus Compressor",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "4000 G",
+        "glue"
+      ],
+      "categories": [
+        "comp"
+      ],
+      "uses": [
+        "drums",
+        "bus",
+        "master"
+      ],
+      "description": "Модель стереокомпрессора шины SSL 4000 G для общей динамики группы или микса.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/30847649785748-SSL-4000-G-Bus-Compressor-Manual",
+      "note": "",
+      "version": "1.0.5"
+    },
+    {
       "key": "STEREOVAULT",
       "name": "STEREOVAULT",
       "displayName": "STEREOVAULT",
@@ -4166,6 +4279,33 @@
       "source": "https://www.masteringthemix.com/products/stereovault",
       "note": "",
       "version": "1.2.0"
+    },
+    {
+      "key": "vst3-220b707363ad84113321",
+      "name": "UADx Studer A800 Tape Recorder",
+      "displayName": "Studer A800 Tape Recorder",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "tape",
+        "магнитофон"
+      ],
+      "categories": [
+        "sat"
+      ],
+      "uses": [
+        "vocal",
+        "drums",
+        "bass",
+        "instruments",
+        "bus"
+      ],
+      "description": "Модель многодорожечного магнитофона A800 с настройкой ленты, скорости и калибровки.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/4419513099156-Studer-A800-Multichannel-Tape-Recorder-Manual",
+      "note": "",
+      "version": "1.5.21"
     },
     {
       "key": "Submerge",
