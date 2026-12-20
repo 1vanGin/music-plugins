@@ -7,7 +7,7 @@ button,input,select,a {font:inherit}
 button {display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-block-size:var(--control);padding:var(--s2) var(--s3);border:var(--line) solid transparent;border-radius:var(--radius);background:transparent;color:var(--text);cursor:pointer;touch-action:manipulation}
 button:active {background:var(--selected)}
 button:disabled {opacity:var(--disabled);cursor:not-allowed}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,#groups:focus-visible,#masterChain:focus-visible,#chainTable:focus-visible {outline:var(--outline) solid var(--focus);outline-offset:var(--outline)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,#groups:focus-visible,#masterChain:focus-visible,#chainTable:focus-visible,#vocalChain:focus-visible,#vocalSends:focus-visible,#vocalTable:focus-visible {outline:var(--outline) solid var(--focus);outline-offset:var(--outline)}
 a {color:var(--link);text-underline-offset:var(--s1)}
 svg {inline-size:var(--icon);block-size:var(--icon);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 [data-icon] {display:inline-flex}
@@ -38,14 +38,17 @@ input::-webkit-search-cancel-button {display:none}
 .list-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--s3);padding-block-start:var(--s2);border-block-end:var(--line) solid var(--border);background:var(--card)}
 .tabs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));inline-size:100%;min-inline-size:0}
 .tabs button {grid-column:span 3}
-.tabs:has(#changesTab) button:nth-child(-n+3) {grid-column:span 2}
+.tabs:not(:has(#changesTab)) button:nth-child(-n+3) {grid-column:span 2}
+@media (min-width:28rem) and (max-width:48rem) {
+  .tabs:has(#changesTab) button {grid-column:span 2}
+}
 .changes-count {display:inline-flex;align-items:center;justify-content:center;min-inline-size:1.5rem;padding:0 .375rem;border-radius:1rem;background:var(--selected);color:var(--accent);font-size:var(--text-xs);font-weight:600;line-height:1.6}
 .tabs button {position:relative;padding-inline:0;border-radius:0;color:var(--secondary);font-size:var(--text-base);font-weight:500;border:0;border-block-end:var(--outline) solid transparent}
 .tabs button[aria-selected=true] {border-block-end-color:var(--accent);color:var(--text);font-weight:600}
 .tabs button:active {background:transparent}
-#masterChain {padding-block:var(--s5) var(--s8);scroll-margin-block-start:var(--s3)}
+#masterChain,#vocalChain {padding-block:var(--s5) var(--s8);scroll-margin-block-start:var(--s3)}
 .chain-heading {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s4);margin-block-end:var(--s4)}
-#masterChain h2 {font-size:var(--title)}
+#masterChain h2,#vocalChain h2 {font-size:var(--title)}
 .chain-heading a {font-size:var(--text-sm)}
 .chain-flow {
   list-style:none;
@@ -173,11 +176,13 @@ footer a {color:var(--secondary)}
   .library-actions {order:2;margin-inline-start:0}
   .identity {flex-shrink:0}
   .search kbd {display:inline}
-  .tabs {display:flex;flex-wrap:wrap;align-self:stretch;gap:var(--s5);inline-size:auto}
   .catalog-filters {max-inline-size:32rem;gap:var(--s3)}
   .plugin-actions {flex-direction:row;align-self:start}
   .plugin {padding-inline:var(--s8) var(--s3)}
   .workspace {padding-inline:var(--s6)}
+}
+@media (min-width:48rem) {
+  .tabs {display:flex;flex-wrap:wrap;align-self:stretch;gap:var(--s5);inline-size:auto}
 }
 @media (min-width:60rem) {
   html {scroll-padding-block-start:var(--sticky-offset)}
@@ -202,3 +207,93 @@ footer a {color:var(--secondary)}
 }
 @media (pointer:coarse) { :root {--control:2.75rem} .group>summary {min-block-size:var(--control)} #alphabet a {min-inline-size:var(--s8)} }
 @media (prefers-reduced-motion:reduce) {*,*::before,*::after {transition:none!important;animation:none!important}}
+
+/* Vocal inserts run in series. The AUX returns share one source. */
+#vocalChain {--send:#a1dbc3;overflow-wrap:anywhere}
+[data-theme=light] #vocalChain {--send:#23654e}
+.chain-heading nav {display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
+.vocal-start,.vocal-tip,.vocal-bus {
+  display:grid;
+  gap:var(--s1);
+  padding:var(--s3) var(--s4);
+  border-radius:.75rem;
+  font-size:var(--text-sm);
+  background:var(--page);
+}
+.vocal-start {background:var(--selected)}
+.vocal-start div {font-size:var(--s4);font-weight:600;line-height:1.75}
+.vocal-start a,.vocal-plugins a {color:inherit;text-decoration-color:var(--strong)}
+.vocal-start a:hover,.vocal-plugins a:hover {color:var(--link);text-decoration-color:currentColor}
+.vocal-start strong {color:var(--accent)}
+.vocal-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6);margin-block:var(--s6)}
+#vocalChain h3,#vocalChain h4 {margin:0;font-weight:600}
+#vocalChain h3 {font-size:var(--s4);margin-block-end:var(--s1)}
+#vocalChain h4 {font-size:var(--text-base)}
+#vocalChain p {font-size:var(--text-sm);color:var(--secondary);line-height:1.55}
+#vocalSends,#vocalTable {scroll-margin-block-start:var(--s4)}
+#vocalSends {--route:var(--send)}
+.vocal-bus {margin-block:var(--s3);color:var(--route,var(--accent));border:1px solid var(--border)}
+.vocal-routing {padding:0;margin:var(--s4) 0;list-style:none;--route-size:2rem}
+.vocal-step {display:grid;position:relative;grid-template-columns:var(--route-size) minmax(0,1fr);gap:var(--s3)}
+.vocal-step+.vocal-step {margin-top:var(--s3)}
+.vocal-step:not(:last-child)::before {
+  content:"";
+  position:absolute;
+  inset:var(--route-size) auto calc(-1 * var(--s3)) calc(var(--route-size) / 2);
+  border-inline-start:1px solid var(--strong);
+}
+ol .vocal-step:not(:last-child)::after {
+  content:"";
+  position:absolute;
+  left:calc(var(--route-size) / 2 - 3px);
+  bottom:calc(-1 * var(--s1));
+  width:6px;
+  height:6px;
+  border:solid var(--strong);
+  border-width:0 1px 1px 0;
+  transform:rotate(45deg);
+}
+.vocal-marker {
+  display:grid;
+  place-items:center;
+  height:var(--route-size);
+  border:1px solid var(--border);
+  border-radius:50%;
+  color:var(--route,var(--accent));
+  background:var(--page);
+  font-size:var(--text-xs);
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+#vocalSends .vocal-marker {border-radius:.5rem}
+#vocalSends .vocal-step::after {
+  content:"";
+  position:absolute;
+  inset:calc(var(--route-size) / 2) auto auto var(--route-size);
+  width:var(--s3);
+  border-top:1px solid var(--strong);
+}
+.vocal-card {display:grid;gap:var(--s1);padding:var(--s3) var(--s4);border:1px solid var(--border);border-radius:.75rem;background:var(--sidebar)}
+.vocal-card[data-basic] {background:var(--raised)}
+.vocal-title {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:var(--s1) var(--s2)}
+.vocal-title span {font-size:var(--text-xs);color:var(--route,var(--secondary))}
+[data-basic] .vocal-title span,.vocal-plugins {color:var(--route,var(--accent))}
+.vocal-plugins {line-height:1.7;font-weight:500}
+.vocal-setting {border-top:1px solid var(--border);padding-top:var(--s2);margin-top:var(--s1)}
+#vocalTable table {margin-block-start:var(--s3)}
+#vocalTable td:last-child {font-weight:400;color:var(--secondary)}
+@media (min-width:60rem) {
+  .vocal-layout {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8)}
+  #vocalTable td:last-child {width:44%}
+}
+@media (max-width:39.99rem) {
+  .vocal-card {padding:var(--s3)}
+  .vocal-routing {--route-size:1.625rem}
+  #vocalTable table,#vocalTable tbody {display:block}
+  #vocalTable thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #vocalTable tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--sidebar);border-radius:.75rem;margin-top:var(--s2);padding:var(--s2)}
+  #vocalTable :is(th,td) {border:0;padding:var(--s1) var(--s2)}
+  #vocalTable th,#vocalTable td:last-child {grid-column:1/-1}
+  #vocalTable td:nth-child(2)::before {content:"A · "}
+  #vocalTable td:nth-child(3)::before {content:"B · "}
+}

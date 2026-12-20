@@ -1,5 +1,4 @@
-import { Fragment } from 'react';
-import { findChainPlugin } from './catalog.js';
+import ChainLinks from './ChainLinks.jsx';
 
 const stages = [
   ['Corrective EQ', 'Pro-Q 4', 'Pro-Q 4'],
@@ -88,15 +87,7 @@ export default function MasterChain({ hidden }) {
           <li key={purpose}>
             {index > 0 && <span className="chain-flow__arrow" aria-hidden="true">↓</span>}
             <div className="chain-flow__card" data-optional={condition ? true : undefined}>
-              <strong>{plugins.map((label, position) => {
-                const plugin = findChainPlugin(label);
-                return (
-                  <Fragment key={label}>
-                    {position > 0 && ' / '}
-                    {plugin ? <a href={`#plugin=${encodeURIComponent(plugin.key)}`}>{label}</a> : label}
-                  </Fragment>
-                );
-              })}</strong>
+              <strong><ChainLinks names={plugins} /></strong>
               <span>{purpose}{condition && ` · ${condition}`}</span>
               {notes && (
                 <dl className="chain-flow__notes">

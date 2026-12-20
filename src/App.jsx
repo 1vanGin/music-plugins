@@ -2,15 +2,33 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { categories, changeCount, currentKey, groupPlugins, isInstrument, matchPlugins, pluginCount, plugins, useLabel, uses } from './catalog.js';
 import Icon from './Icon.jsx';
 import MasterChain from './MasterChain.jsx';
+import VocalChain from './VocalChain.jsx';
 import PluginGroups from './PluginGroups.jsx';
 
 const tabs = [
   { mode: 'publishers', id: 'publishersTab', label: 'Издатели' },
   { mode: 'categories', id: 'categoriesTab', label: 'Категории' },
   { mode: 'instruments', id: 'instrumentsTab', label: 'Инструменты' },
-  { mode: 'master', id: 'masterChainTab', label: 'Мастер-цепочка' },
+  { mode: 'master', id: 'masterChainTab', label: 'Мастер-цепочка', panel: 'masterChain' },
+  { mode: 'vocal', id: 'vocalChainTab', label: 'Вокальная цепочка', panel: 'vocalChain' },
   ...(changeCount ? [{ mode: 'changes', id: 'changesTab', label: 'Что нового' }] : []),
 ];
+
+function replaceHash(hash) {
+  // Some browsers restrict the History API on standalone file previews.
+  if (location.protocol === 'file:') {
+    location.replace(hash || '#');
+  } else {
+    history.replaceState(history.state, '', hash || location.pathname + location.search);
+  }
+}
+
+function chainFromHash() {
+  if (['#vocalChain', '#vocalSends', '#vocalTable'].includes(location.hash)) return 'vocal';
+  if (['#masterChain', '#chainTable'].includes(location.hash)) return 'master';
+  return '';
+}
+
 const navigationHints = {
   publishers: 'Издатели по алфавиту',
   categories: 'Группы по обработке',
@@ -109,7 +127,7 @@ function Alphabet({ groups, hidden }) {
 }
 
 export default function App() {
-  const [mode, setMode] = useState('publishers');
+  const [mode, setMode] = useState(() => chainFromHash() || 'publishers');
   const [catalogMode, setCatalogMode] = useState('publishers');
   const [search, setSearch] = useState('');
   const [use, setUse] = useState('');
@@ -127,7 +145,8 @@ export default function App() {
   const focusOnReturn = useRef(false);
   const favoritesButton = useRef(null);
 
-  const master = mode === 'master' && !exactKey;
+  const chainPanel = !exactKey && tabs.find((tab) => tab.mode === mode)?.panel;
+  const inChain = Boolean(chainPanel);
   const instruments = catalogMode === 'instruments';
   const query = exactKey ? '' : search.trim();
   const showFavorites = favoritesOnly && !exactKey;
@@ -151,7 +170,7 @@ export default function App() {
 
   function leavePlugin() {
     if (!exactKey) return;
-    history.replaceState(history.state, '', `${location.pathname}${location.search}`);
+    replaceHash('');
     setExactKey('');
     setMode(catalogMode);
   }
@@ -161,7 +180,11 @@ export default function App() {
     setSearch('');
     setFavoritesOnly(false);
     setMode(next);
-    if (next !== 'master') setCatalogMode(next);
+    const panel = tabs.find((tab) => tab.mode === next)?.panel;
+    if (!panel) setCatalogMode(next);
+    if (panel || chainFromHash()) {
+      replaceHash(panel ? '#' + panel : '');
+    }
     setResultsCollapsed(new Set());
     window.scrollTo(0, 0);
   }
@@ -237,12 +260,12 @@ export default function App() {
   }, [theme]);
 
   useLayoutEffect(() => {
-    if (!master && focusOnReturn.current) {
+    if (!inChain && focusOnReturn.current) {
       focusOnReturn.current = false;
       searchField.current.focus();
       searchField.current.select();
     }
-  }, [master]);
+  }, [inChain]);
 
   useLayoutEffect(() => {
     if (exactKey) document.getElementById('groups').focus();
@@ -250,6 +273,8 @@ export default function App() {
 
   useEffect(() => {
     function syncPlugin() {
+      const chain = chainFromHash();
+      if (chain) setMode(chain);
       setExactKey(linkedPluginKey());
       setResultsCollapsed(new Set());
     }
@@ -273,10 +298,9 @@ export default function App() {
     function handleShortcut(event) {
       if (!(event.metaKey || event.ctrlKey) || event.altKey || event.key.toLowerCase() !== 'k') return;
       event.preventDefault();
-      if (master) {
+      if (inChain) {
         focusOnReturn.current = true;
-        setResultsCollapsed(new Set());
-        setMode(catalogMode);
+        selectMode(catalogMode);
       } else {
         searchField.current.focus();
         searchField.current.select();
@@ -284,17 +308,19 @@ export default function App() {
     }
     document.addEventListener('keydown', handleShortcut);
     return () => document.removeEventListener('keydown', handleShortcut);
-  }, [master, catalogMode]);
+  }, [inChain, catalogMode]);
 
   return (
     <>
-      <a className="skip" href={master ? '#masterChain' : '#groups'}>{master ? 'К мастер-цепочке' : 'К списку плагинов'}</a>
+      <a className="skip" href={'#' + (chainPanel || 'groups')}>
+        {inChain ? 'К цепочке обработки' : 'К списку плагинов'}
+      </a>
       <main className="browser">
         <header className="heading" ref={heading}>
           <div className="identity"><Icon name="library" className="library-mark" /><h1>Плагины</h1><span>{plugins.length}</span></div>
           <div className="library-actions">
             <button id="favoritesOnly" ref={favoritesButton} className="favorite-filter" aria-pressed={showFavorites}
-              hidden={master} onClick={() => {
+              hidden={inChain} onClick={() => {
                 leavePlugin();
                 setFavoritesOnly(!showFavorites);
                 setResultsCollapsed(new Set());
@@ -305,7 +331,7 @@ export default function App() {
               <span className="theme-swatch" aria-hidden="true" />
             </button>
           </div>
-          <div className="search" hidden={master}>
+          <div className="search" hidden={inChain}>
             <span data-icon="search"><Icon name="search" /></span>
             <input id="search" ref={searchField} type="search" value={search}
               placeholder={showFavorites ? 'Поиск в избранном…' : 'Плагин, издатель или задача…'} aria-label={showFavorites ? 'Поиск в избранном' : 'Поиск по всей библиотеке'}
@@ -325,17 +351,17 @@ export default function App() {
               <div className="tabs" role="tablist" aria-label="Способ навигации" onKeyDown={handleTabKeys}>
                 {tabs.map((tab) => (
                   <button key={tab.mode} id={tab.id} role="tab" aria-selected={activeTab === tab.mode}
-                    aria-controls={tab.mode === 'master' ? 'masterChain' : 'groups'} tabIndex={activeTab === tab.mode ? 0 : -1}
+                    aria-controls={tab.panel || 'groups'} tabIndex={activeTab === tab.mode ? 0 : -1}
                     onClick={() => selectMode(tab.mode)}>{tab.label}
                     {tab.mode === 'changes' && <span className="changes-count">{changeCount}</span>}
                   </button>
                 ))}
               </div>
-              <span id="resultCount" role="status" aria-live="polite" hidden={master}>
+              <span id="resultCount" role="status" aria-live="polite" hidden={inChain}>
                 {pluginCount(matches.length)}
               </span>
             </div>
-            <div className="catalog-filters" role="group" aria-label="Фильтры обработки" hidden={master || !showFilters}>
+            <div className="catalog-filters" role="group" aria-label="Фильтры обработки" hidden={inChain || !showFilters}>
               <div className="track-options" role="group" aria-label="Подходит для">
                 {useChoices.map(([key, label]) => (
                   <button type="button" key={key} aria-pressed={use === key} onClick={() => chooseUse(key)}>
@@ -361,7 +387,7 @@ export default function App() {
                 </select>
               </label>
             </div>
-            <div className="list-toolbar" hidden={master}>
+            <div className="list-toolbar" hidden={inChain}>
               <Alphabet groups={groups} hidden={!showAlphabet} />
               <span id="navigationHint" hidden={showAlphabet}>
                 {exactKey ? 'Карточка плагина' : showFavorites ? 'Избранное по всей библиотеке'
@@ -376,11 +402,12 @@ export default function App() {
               </div>
             </div>
           </div>
-          <PluginGroups hidden={master} mode={groupMode} tab={activeTab} groups={groups} favorites={favorites}
+          <PluginGroups hidden={inChain} mode={groupMode} tab={activeTab} groups={groups} favorites={favorites}
             use={activeUse} category={activeCategory} favoritesEmpty={showFavorites && !query}
             onToggle={toggleGroup} onFavorite={toggleFavorite} isOpen={isOpen} onReset={resetFilters} />
-          <MasterChain hidden={!master} />
-          <footer id="catalogFooter" hidden={master}>
+          <MasterChain hidden={chainPanel !== 'masterChain'} />
+          <VocalChain hidden={chainPanel !== 'vocalChain'} />
+          <footer id="catalogFooter" hidden={inChain}>
             <span>Последние установленные версии</span><a href="#top" id="backToTop">К началу</a>
           </footer>
         </div>
