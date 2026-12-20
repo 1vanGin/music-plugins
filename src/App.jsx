@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { categories, groupPlugins, isInstrument, matchPlugins, pluginCount, plugins, useLabel, uses } from './catalog.js';
+import { categories, changeCount, currentKey, groupPlugins, isInstrument, matchPlugins, pluginCount, plugins, useLabel, uses } from './catalog.js';
 import Icon from './Icon.jsx';
 import MasterChain from './MasterChain.jsx';
 import PluginGroups from './PluginGroups.jsx';
@@ -9,14 +9,23 @@ const tabs = [
   { mode: 'categories', id: 'categoriesTab', label: 'Категории' },
   { mode: 'instruments', id: 'instrumentsTab', label: 'Инструменты' },
   { mode: 'master', id: 'masterChainTab', label: 'Мастер-цепочка' },
+  ...(changeCount ? [{ mode: 'changes', id: 'changesTab', label: 'Что нового' }] : []),
 ];
 const navigationHints = {
   publishers: 'Издатели по алфавиту',
   categories: 'Группы по обработке',
   instruments: 'Синтезаторы и сэмплеры по издателям',
+  changes: 'Последнее обновление каталога',
 };
 const useChoices = [['', 'Все дорожки'], ...Object.keys(uses).map((key) => [key, useLabel(key)])];
 const processingCategories = Object.entries(categories).filter(([key]) => key !== 'synth');
+const effects = plugins.filter((plugin) => !isInstrument(plugin));
+const categoryCounts = Object.fromEntries(useChoices.map(([use]) => {
+  const items = effects.filter((plugin) => !use || plugin.uses.includes(use));
+  return [use, Object.fromEntries(processingCategories.map(([key]) => [
+    key, items.filter((plugin) => plugin.categories.includes(key)).length,
+  ]))];
+}));
 const pluginKeys = new Set(plugins.map(({ key }) => key));
 const publisherNames = new Set(plugins.map(({ publisher }) => publisher));
 const instrumentPublishers = [...new Set(plugins.filter(isInstrument).map(({ publisher }) => publisher))];
@@ -25,7 +34,7 @@ const legacyPublisher = new Map(plugins.map(({ manufacturer, publisher }) => [ma
 function linkedPluginKey() {
   if (!location.hash.startsWith('#plugin=')) return '';
   try {
-    const key = decodeURIComponent(location.hash.slice('#plugin='.length));
+    const key = currentKey(decodeURIComponent(location.hash.slice('#plugin='.length)));
     return pluginKeys.has(key) ? key : '';
   } catch {
     return '';
@@ -107,7 +116,7 @@ export default function App() {
   const [category, setCategory] = useState('');
   const [exactKey, setExactKey] = useState(linkedPluginKey);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [favorites, setFavorites] = useState(() => new Set(readList('vst3-favorites').filter((key) => pluginKeys.has(key))));
+  const [favorites, setFavorites] = useState(() => new Set(readList('vst3-favorites').map(currentKey).filter((key) => pluginKeys.has(key))));
   const [opened, setOpened] = useState(initialOpenGroups);
   const [resultsCollapsed, setResultsCollapsed] = useState(() => new Set());
   const [theme, setTheme] = useState(() => read('mix-atlas-theme', 'dark') === 'light' ? 'light' : 'dark');
@@ -122,20 +131,21 @@ export default function App() {
   const instruments = catalogMode === 'instruments';
   const query = exactKey ? '' : search.trim();
   const showFavorites = favoritesOnly && !exactKey;
-  const showFilters = !instruments && !query && !showFavorites && !exactKey;
+  const changesOnly = catalogMode === 'changes' && !query && !showFavorites && !exactKey;
+  const showFilters = !instruments && !changesOnly && !query && !showFavorites && !exactKey;
   const activeUse = showFilters ? use : '';
   const activeCategory = showFilters ? category : '';
-  const libraryResults = Boolean(query || showFavorites || exactKey);
+  const libraryResults = Boolean(query || showFavorites || exactKey || changesOnly);
   const groupMode = libraryResults ? 'library' : catalogMode;
   const matches = useMemo(() => matchPlugins({
     mode: groupMode, query, use: activeUse, category: activeCategory,
-    favorites: showFavorites ? favorites : null, exactKey,
-  }), [groupMode, query, activeUse, activeCategory, showFavorites, favorites, exactKey]);
-  const groups = useMemo(() => groupPlugins(matches, groupMode, activeCategory), [matches, groupMode, activeCategory]);
+    favorites: showFavorites ? favorites : null, exactKey, changesOnly,
+  }), [groupMode, query, activeUse, activeCategory, showFavorites, favorites, exactKey, changesOnly]);
+  const groups = useMemo(() => groupPlugins(matches, groupMode, activeCategory, changesOnly), [matches, groupMode, activeCategory, changesOnly]);
   const autoOpen = Boolean(libraryResults || activeCategory || activeUse);
   const isOpen = (key) => autoOpen ? !resultsCollapsed.has(key) : opened[catalogMode].has(key);
   const hasOpenGroups = groups.some(([key]) => isOpen(key));
-  const showAlphabet = groupMode === 'publishers' && groups.length > 0;
+  const showAlphabet = groupMode === 'publishers' && groups.length > 0 && !autoOpen;
   const activeTab = exactKey ? catalogMode : mode;
   const themeAction = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
 
@@ -148,15 +158,26 @@ export default function App() {
 
   function selectMode(next) {
     leavePlugin();
+    setSearch('');
+    setFavoritesOnly(false);
     setMode(next);
     if (next !== 'master') setCatalogMode(next);
     setResultsCollapsed(new Set());
+    window.scrollTo(0, 0);
+  }
+
+  function chooseUse(value) {
+    setUse(value);
+    if (category && !categoryCounts[value][category]) setCategory('');
+    setResultsCollapsed(new Set());
+    window.scrollTo(0, 0);
   }
 
   function changeSearch(value) {
     leavePlugin();
     setSearch(value);
     setResultsCollapsed(new Set());
+    window.scrollTo(0, 0);
   }
 
   function clearSearch() {
@@ -165,10 +186,8 @@ export default function App() {
   }
 
   function resetFilters() {
-    if (showFilters) {
-      setUse('');
-      setCategory('');
-    }
+    setUse('');
+    setCategory('');
     setFavoritesOnly(false);
     clearSearch();
   }
@@ -272,13 +291,14 @@ export default function App() {
       <a className="skip" href={master ? '#masterChain' : '#groups'}>{master ? 'К мастер-цепочке' : 'К списку плагинов'}</a>
       <main className="browser">
         <header className="heading" ref={heading}>
-          <div className="identity"><Icon name="library" className="library-mark" /><h1>Плагины</h1></div>
+          <div className="identity"><Icon name="library" className="library-mark" /><h1>Плагины</h1><span>{plugins.length}</span></div>
           <div className="library-actions">
             <button id="favoritesOnly" ref={favoritesButton} className="favorite-filter" aria-pressed={showFavorites}
               hidden={master} onClick={() => {
                 leavePlugin();
                 setFavoritesOnly(!showFavorites);
                 setResultsCollapsed(new Set());
+                window.scrollTo(0, 0);
               }}><Icon name="star" /><span>Избранное</span></button>
             <button id="theme" className="theme-button" aria-label={themeAction} title={themeAction}
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
@@ -288,7 +308,7 @@ export default function App() {
           <div className="search" hidden={master}>
             <span data-icon="search"><Icon name="search" /></span>
             <input id="search" ref={searchField} type="search" value={search}
-              placeholder="Поиск по всей библиотеке…" aria-label="Поиск по всей библиотеке"
+              placeholder={showFavorites ? 'Поиск в избранном…' : 'Плагин, издатель или задача…'} aria-label={showFavorites ? 'Поиск в избранном' : 'Поиск по всей библиотеке'}
               autoComplete="off" spellCheck={false} onChange={(event) => changeSearch(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === 'Escape' && search) { event.preventDefault(); clearSearch(); }
@@ -306,7 +326,9 @@ export default function App() {
                 {tabs.map((tab) => (
                   <button key={tab.mode} id={tab.id} role="tab" aria-selected={activeTab === tab.mode}
                     aria-controls={tab.mode === 'master' ? 'masterChain' : 'groups'} tabIndex={activeTab === tab.mode ? 0 : -1}
-                    onClick={() => selectMode(tab.mode)}>{tab.label}</button>
+                    onClick={() => selectMode(tab.mode)}>{tab.label}
+                    {tab.mode === 'changes' && <span className="changes-count">{changeCount}</span>}
+                  </button>
                 ))}
               </div>
               <span id="resultCount" role="status" aria-live="polite" hidden={master}>
@@ -314,21 +336,28 @@ export default function App() {
               </span>
             </div>
             <div className="catalog-filters" role="group" aria-label="Фильтры обработки" hidden={master || !showFilters}>
-              <label>Подходит для
-                <select value={use} onChange={(event) => {
-                  setUse(event.target.value);
-                  setResultsCollapsed(new Set());
-                }}>
+              <div className="track-options" role="group" aria-label="Подходит для">
+                {useChoices.map(([key, label]) => (
+                  <button type="button" key={key} aria-pressed={use === key} onClick={() => chooseUse(key)}>
+                    {key === 'instruments' ? 'Инстр. дорожки' : label}
+                  </button>
+                ))}
+              </div>
+              <label className="track-select">Подходит для
+                <select value={use} onChange={(event) => chooseUse(event.target.value)}>
                   {useChoices.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
                 </select>
               </label>
-              <label>Тип обработки
+              <label className="type-select"><span>Тип обработки</span>
                 <select value={category} onChange={(event) => {
                   setCategory(event.target.value);
                   setResultsCollapsed(new Set());
+                  window.scrollTo(0, 0);
                 }}>
                   <option value="">Все типы</option>
-                  {processingCategories.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                  {processingCategories.map(([key, label]) => (
+                    <option key={key} value={key} disabled={!categoryCounts[use][key]}>{label} · {categoryCounts[use][key]}</option>
+                  ))}
                 </select>
               </label>
             </div>

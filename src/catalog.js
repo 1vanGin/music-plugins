@@ -1,6 +1,13 @@
 import catalog from './catalog.json';
 
 export const { categories, uses, plugins } = catalog;
+const added = new Set(catalog.changes?.added);
+const updated = new Set(catalog.changes?.updated);
+export const changeCount = added.size + updated.size;
+
+// Keep existing favorites and bookmarks when a newer generation replaces a card.
+const rc20 = plugins.find(({ displayName }) => displayName === 'RC-20 Retro Color v2');
+export const currentKey = (key) => key === 'RC-20 Retro Color' && rc20 ? rc20.key : key;
 
 export const isInstrument = (plugin) => plugin.categories.includes('synth');
 export const useLabel = (key) => key === 'instruments' ? 'Для инструментальных дорожек' : uses[key];
@@ -10,27 +17,59 @@ const normalize = (text) => text.normalize('NFKC').toLocaleLowerCase('ru')
 const compact = (text) => normalize(text).replaceAll(' ', '');
 
 const categoryOrder = Object.keys(categories);
-const indexed = plugins.map((plugin) => ({
-  plugin,
-  names: [plugin.name, plugin.displayName].map(compact),
-  text: normalize([plugin.name, plugin.displayName, plugin.publisher, ...plugin.searchTerms,
-    plugin.description, ...plugin.categories.map((key) => categories[key]),
-    ...plugin.uses.flatMap((key) => [uses[key], useLabel(key)])].join(' ')),
-}));
+const typeAliases = {
+  eq: 'эквалайзер эквализация', comp: 'компрессия компрессор', delay: 'дилей задержка эхо',
+  verb: 'реверб ревербератор реверберация reverb', deess: 'деэссер сибилянты',
+  pitch: 'питч', limit: 'лимитер', clip: 'клиппер клиппинг', mod: 'хорус',
+  sat: 'насыщение сатурация', stereo: 'ширина стерео', synth: 'синтезатор',
+};
+const indexed = plugins.map((plugin) => {
+  const keywords = normalize([plugin.name, plugin.displayName, plugin.publisher, plugin.manufacturer, ...plugin.searchTerms,
+    /tape/i.test(plugin.name) ? 'лента плёнка ленточный' : '',
+    /auto[- ]?tune/i.test(plugin.name) ? 'автотюн тюнинг' : '',
+  ].join(' '));
+  const tasks = normalize([keywords, ...plugin.categories.flatMap((key) => [categories[key], typeAliases[key]]),
+    ...plugin.uses.flatMap((key) => [uses[key], useLabel(key)])].join(' '));
+  return {
+    plugin, keywords, tasks,
+    names: [plugin.name, plugin.displayName].map(compact),
+    text: tasks + ' ' + normalize(plugin.description),
+  };
+});
 
-export function matchPlugins({ mode, query, use, category, favorites, exactKey }) {
+export function matchPlugins({ mode, query, use, category, favorites, exactKey, changesOnly }) {
   const words = normalize(query).split(' ').filter(Boolean);
-  return indexed.filter(({ plugin, text, names }) => (
+  const results = indexed.filter(({ plugin, text, names }) => (
     (!exactKey || plugin.key === exactKey) &&
+    (!changesOnly || added.has(plugin.key) || updated.has(plugin.key)) &&
     (mode === 'library' || isInstrument(plugin) === (mode === 'instruments')) &&
     (!use || plugin.uses.includes(use)) &&
     (!category || plugin.categories.includes(category)) &&
     (!favorites || favorites.has(plugin.key)) &&
     (exactKey || words.every((word) => text.includes(word) || names.some((name) => name.includes(word))))
-  )).map(({ plugin }) => plugin);
+  ));
+  if (words.length) {
+    const term = words.join('');
+    function rank({ names, keywords, tasks }) {
+      if (names.includes(term)) return 0;
+      if (names.some((name) => name.startsWith(term))) return 1;
+      if (names.some((name) => name.includes(term))) return 2;
+      if (words.every((word) => keywords.includes(word))) return 3;
+      if (words.every((word) => tasks.includes(word))) return 4;
+      return 5;
+    }
+    results.sort((a, b) => rank(a) - rank(b));
+  }
+  return results.map(({ plugin }) => plugin);
 }
 
-export function groupPlugins(items, mode, category) {
+export function groupPlugins(items, mode, category, changesOnly) {
+  if (changesOnly) {
+    return [
+      ['Новые в каталоге', items.filter(({ key }) => added.has(key))],
+      ['Изменилась версия', items.filter(({ key }) => updated.has(key))],
+    ].filter(([, group]) => group.length);
+  }
   if (mode === 'library') {
     return [
       ['Обработка', items.filter((plugin) => !isInstrument(plugin))],

@@ -2588,7 +2588,7 @@
       "description": "Многополосное гармоническое возбуждение.",
       "source": "https://docs.izotope.com/ozone12/en/exciter.html",
       "note": "",
-      "version": "12.1.0"
+      "version": "12.2.0"
     },
     {
       "key": "Ozone 12 Imager",
@@ -2766,7 +2766,7 @@
       "description": "Адаптивная спектральная коррекция.",
       "source": "https://docs.izotope.com/ozone12/en/stabilizer.html",
       "note": "",
-      "version": "12.1.0"
+      "version": "12.2.0"
     },
     {
       "key": "Ozone 12 Stem EQ",
@@ -3359,29 +3359,37 @@
       "version": "1.0.0.6835"
     },
     {
-      "key": "RC-20 Retro Color",
-      "name": "RC-20 Retro Color",
-      "displayName": "RC-20 Retro Color",
+      "key": "vst3-92662385d10f2236244b",
+      "name": "RC-20 Retro Color v2",
+      "displayName": "RC-20 Retro Color v2",
       "publisher": "XLN Audio",
       "manufacturer": "XLN Audio",
       "searchTerms": [
         "XLN Audio",
-        "XLN Audio"
+        "лоуфай",
+        "ло-фай",
+        "lo-fi",
+        "ретро",
+        "винил",
+        "эхо",
+        "wobble"
       ],
       "categories": [
         "creative",
         "sat",
-        "mod"
+        "mod",
+        "delay"
       ],
       "uses": [
         "instruments",
         "vocal",
-        "drums"
+        "drums",
+        "bus"
       ],
-      "description": "Lo-fi multi-FX: шум, wobble, искажение и пространственный окрас.",
+      "description": "Придаёт звуку винтажный характер с помощью шума, детонации и насыщения. В модуле Echo каждое повторение можно окрашивать сильнее.",
       "source": "https://www.xlnaudio.com/products/addictive_fx/effect/rc-20_retro_color",
-      "note": "",
-      "version": "1.5.1"
+      "note": "V2 устанавливается отдельно. Старым проектам с RC-20 может понадобиться первая версия.",
+      "version": "2.0.1"
     },
     {
       "key": "Realphones",
@@ -4008,7 +4016,7 @@
       "description": "Рисуемые огибающие и набор creative FX; VolumeShaper управляет громкостью.",
       "source": "https://www.cableguys.com/shaperbox",
       "note": "",
-      "version": "3.6.1"
+      "version": "3.6"
     },
     {
       "key": "uaudio_showtime_amp",
@@ -4498,6 +4506,33 @@
       "version": "3.0.0"
     },
     {
+      "key": "vst3-e30de2a6cfbc3e9ea93d",
+      "name": "UADx Topline Vocal Tune",
+      "displayName": "Topline Vocal Tune",
+      "publisher": "Universal Audio (UADx)",
+      "manufacturer": "Universal Audio",
+      "searchTerms": [
+        "Universal Audio (UADx)",
+        "Universal Audio",
+        "автотюн",
+        "тюнинг",
+        "интонация",
+        "форманты",
+        "MIDI"
+      ],
+      "categories": [
+        "pitch",
+        "creative"
+      ],
+      "uses": [
+        "vocal"
+      ],
+      "description": "Коррекция высоты сольного вокала в реальном времени. Регулятор Speed меняет характер от мягкой правки интонации до жёсткого тюна.",
+      "source": "https://help.uaudio.com/hc/en-us/articles/49175014433556-Topline-Vocal-Tune-Manual",
+      "note": "",
+      "version": "1.0.4"
+    },
+    {
       "key": "True Dynamics",
       "name": "True Dynamics",
       "displayName": "True Dynamics",
@@ -4902,14 +4937,47 @@
       "version": "1.0.7"
     },
     {
+      "key": "Vocal Reverb",
+      "name": "Vocal Reverb",
+      "displayName": "Vocal Reverb",
+      "publisher": "Antares",
+      "manufacturer": "Antares",
+      "searchTerms": [
+        "Antares",
+        "вокальный ревербератор",
+        "бэки",
+        "Auto-EQ",
+        "пространство",
+        "эхо"
+      ],
+      "categories": [
+        "verb",
+        "delay"
+      ],
+      "uses": [
+        "vocal",
+        "instruments"
+      ],
+      "description": "Ревербератор для лид-вокала и бэков. Auto-EQ подстраивает тон реверберации под голос, а подавление сибилянтов смягчает свистящие в хвосте.",
+      "source": "https://help.antarestech.com/hc/en-us/articles/41117273243796-Vocal-Reverb-FAQ",
+      "note": "",
+      "version": "1.6.0.109"
+    },
+    {
       "key": "VocAlign6Pro",
-      "name": "VocAlign 6 Pro",
-      "displayName": "VocAlign 6 Pro",
+      "name": "VocAlign 7",
+      "displayName": "VocAlign 7",
       "publisher": "Synchro Arts",
       "manufacturer": "Synchro Arts",
       "searchTerms": [
         "Synchro Arts",
-        "Synchro Arts"
+        "даблы",
+        "бэки",
+        "дабл",
+        "дабл-трек",
+        "синхронизация",
+        "тайминг",
+        "дубли"
       ],
       "categories": [
         "pitch",
@@ -4918,10 +4986,10 @@
       "uses": [
         "vocal"
       ],
-      "description": "Выравнивание тайминга и высоты дублей по guide-вокалу.",
+      "description": "Подгоняет тайминг дублей и бэк-вокала под ведущую партию. Несколько дорожек можно выровнять в одном окне.",
       "source": "https://www.synchroarts.com/vocalign",
       "note": "",
-      "version": "1"
+      "version": "7.0.11"
     },
     {
       "key": "FabFilter Volcano 3",
@@ -5430,5 +5498,18 @@
     "instruments": "Инструменты",
     "bus": "Шины",
     "master": "Мастер"
+  },
+  "changes": {
+    "added": [
+      "vst3-92662385d10f2236244b",
+      "vst3-e30de2a6cfbc3e9ea93d",
+      "Vocal Reverb"
+    ],
+    "updated": [
+      "Ozone 12 Exciter",
+      "Ozone 12 Stabilizer",
+      "ShaperBox 3",
+      "VocAlign6Pro"
+    ]
   }
 }
