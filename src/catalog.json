@@ -609,6 +609,36 @@
       "version": "1.0.1"
     },
     {
+      "key": "vst3-061f5145a295818bae68",
+      "name": "Blink",
+      "displayName": "Blink",
+      "publisher": "Mercurial Tones",
+      "manufacturer": "Mercurial Tones",
+      "searchTerms": [
+        "Mercurial Tones",
+        "Блинк",
+        "Audio to MIDI",
+        "audio2midi",
+        "аудио в миди",
+        "распознавание нот",
+        "транскрипция",
+        "мелодия",
+        "извлечь MIDI"
+      ],
+      "categories": [
+        "utility"
+      ],
+      "uses": [
+        "vocal",
+        "bass",
+        "instruments"
+      ],
+      "description": "Преобразует аудио в редактируемые MIDI-ноты. Режим Single подходит для одной партии, а Multi выделяет из микса вокал, бас и аккомпанемент по отдельности.",
+      "source": "https://shop.mercurialtones.com/products/blink",
+      "note": "",
+      "version": "0.11.16"
+    },
+    {
       "key": "vst3-91f453038400ad088694",
       "name": "bloom",
       "displayName": "bloom",
@@ -5501,15 +5531,8 @@
   },
   "changes": {
     "added": [
-      "vst3-92662385d10f2236244b",
-      "vst3-e30de2a6cfbc3e9ea93d",
-      "Vocal Reverb"
+      "vst3-061f5145a295818bae68"
     ],
-    "updated": [
-      "Ozone 12 Exciter",
-      "Ozone 12 Stabilizer",
-      "ShaperBox 3",
-      "VocAlign6Pro"
-    ]
+    "updated": []
   }
 }
